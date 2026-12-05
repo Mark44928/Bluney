@@ -1,3 +1,6 @@
+[![CI](https://github.com/Mark44928/Bluney/actions/workflows/ci.yml/badge.svg)](https://github.com/Mark44928/Bluney/actions/workflows/ci.yml)
+[![Pages](https://github.com/Mark44928/Bluney/actions/workflows/pages.yml/badge.svg)](https://github.com/Mark44928/Bluney/actions/workflows/pages.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Vim](https://img.shields.io/badge/vim-9%2B-blue.svg)
 ![Neovim](https://img.shields.io/badge/neovim-0.9%2B-blue.svg)
