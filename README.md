@@ -34,6 +34,12 @@ make list-artifacts     # print every generated path (for dotfile scripts)
 
 Two variants: **Dark** (`bluney`) and **Light** (`bluney-light`).
 
+<!-- screenshots -->
+
+## Screenshots
+
+![Bluney site (live)](docs/screenshot-web.png)
+
 ## Preview
 
 ![Bluney palette preview — Dark and Light variants](assets/palette-preview.svg)
