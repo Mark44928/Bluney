@@ -7,7 +7,7 @@ M.defaults = {
 }
 
 function M.greet(name)
-  local message = string.format("hello, %s", name or "grub")
+  local message = string.format("hello, %s", name or "bluney")
   return message
 end
 

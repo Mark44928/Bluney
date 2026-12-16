@@ -1,4 +1,4 @@
--- Bluney Dark — blue-injected theme for WezTerm
+-- Bluney (dark + light) — blue-injected theme for WezTerm
 -- Install: cp extras/wezterm.lua ~/.config/wezterm/bluney.lua
 --   then in ~/.wezterm.lua:
 --     local bluney = require("bluney")
@@ -18,7 +18,7 @@ local dark = {
     "#4F8FE0", "#B9A8E0", "#7FD7F2", "#D5E5F2",
   },
   brights = {
-    "#5F7E9E", "#F0A8A8", "#A8D4FF", "#EBDFA8",
+    "#6987A5", "#F0A8A8", "#A8D4FF", "#EBDFA8",
     "#7FA9E8", "#CDBEF0", "#A8E8F8", "#FFFFFF",
   },
 }
@@ -32,11 +32,11 @@ local light = {
   selection_fg = "#1E2F45",
   ansi = {
     "#E3EAF6", "#AE4A42", "#2F6FB8", "#7A5F1A",
-    "#2F5E9E", "#6B5AA8", "#1B6E8A", "#1E2F45",
+    "#2F5E9E", "#6B5AA8", "#1B6E8A", "#5A6F8A",
   },
   brights = {
-    "#5A6F8A", "#D0705F", "#4F8FD4", "#A08428",
-    "#5B7FC4", "#8B7FD4", "#3E9EB8", "#FFFFFF",
+    "#5A6F8A", "#B54935", "#2C6DB4", "#806920",
+    "#426AB8", "#6B5CC8", "#2E7487", "#1E2F45",
   },
 }
 

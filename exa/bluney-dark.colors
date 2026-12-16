@@ -1,6 +1,8 @@
 # Bluney dark — exa colors
-# Export: export EXA_COLORS="$(cat exa/bluney-dark.colors)"
-# Or source directly: . "$HOME/Bluney/exa/bluney-dark.colors"
+# exa/eza parse EXA_COLORS as colon-separated pairs, so strip the comments
+# and join the lines before exporting (the file keeps one pair per line for
+# readability):
+#   export EXA_COLORS="$(awk '!/^#/ && NF' exa/bluney-dark.colors | paste -sd: -)"
 # Uses 256-color ANSI codes (38;5;nnn) mapped to nearest palette color.
 # File classes (LS_COLORS) plus exa UI metadata (EXA_COLORS).
 

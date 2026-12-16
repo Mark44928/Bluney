@@ -1,6 +1,6 @@
 " Bluney color scheme: a blue-injected theme family (dark + light).
 " Recipe: oceanic, slightly bluer — every neutral hue-shifted toward
-" green, every accent a blue derivative.
+" blue, every accent a blue derivative.
 "
 " Two names, one file:
 "   :colorscheme bluney       -> dark variant

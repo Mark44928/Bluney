@@ -5,7 +5,7 @@
 ![Vim](https://img.shields.io/badge/vim-9%2B-blue.svg)
 ![Neovim](https://img.shields.io/badge/neovim-0.9%2B-blue.svg)
 ![Termux](https://img.shields.io/badge/termux-supported-blue.svg)
-![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)
+![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)
 ![Emacs](https://img.shields.io/badge/emacs-28%2B-blue.svg)
 ![Fish](https://img.shields.io/badge/fish-3.0%2B-blue.svg)
 ![Zsh](https://img.shields.io/badge/zsh-5.0%2B-blue.svg)
@@ -165,6 +165,16 @@ cp termux/bluney-dark.properties ~/.termux/colors.properties && termux-reload-se
 cp termux/bluney-light.properties ~/.termux/colors.properties && termux-reload-settings
 ```
 
+**Xresources** (st, xterm, urxvt)
+```bash
+cp xresources/bluney-dark ~/.Xresources && xrdb ~/.Xresources
+# light variant: cp xresources/bluney-light ~/.Xresources && xrdb ~/.Xresources
+# or via installer: bash install.sh --only xresources
+```
+
+**VS Code**
+Copy `vscode/bluney-dark-theme.json` (or `-light-theme.json`) into a theme extension's `themes/` folder, or paste its `colors` object into `workbench.colorCustomizations` in `settings.json`.
+
 ### Shell & prompt
 
 **Emacs** (`bluney-dark-theme.el` / `bluney-light-theme.el`)
@@ -216,7 +226,19 @@ cp lsd/bluney-dark.colors.yaml ~/.config/lsd/colors.yaml
 
 **exa** (`bluney-dark.colors` / `bluney-light.colors`)
 ```bash
-export EXA_COLORS="$(cat exa/bluney-dark.colors)"
+# exa parses EXA_COLORS as colon-separated pairs — strip the comments and
+# join the lines before exporting (the file keeps one pair per line):
+export EXA_COLORS="$(awk '!/^#/ && NF' exa/bluney-dark.colors | paste -sd: -)"
+```
+
+**eza** (`bluney-dark.colors` / `bluney-light.colors`) — new in 1.2.0
+```bash
+# eza reads EXA_COLORS — the same variable as exa. Recent eza builds also
+# accept EZA_COLORS (it wins when both are set), but EXA_COLORS works on
+# every eza version and on exa, so it is the portable choice. Pairs are
+# colon-separated — strip comments and join lines before exporting:
+export EXA_COLORS="$(awk '!/^#/ && NF' eza/bluney-dark.colors | paste -sd: -)"
+# The eza/ and exa/ files are identical themes (headers aside) — either works.
 ```
 
 **ripgrep** (`bluney-dark.rc` / `bluney-light.rc`)
@@ -380,7 +402,7 @@ make check     # regenerate, regenerate the WCAG table, fail on git diff (drift 
 
 ## ANSI 16-Color Table
 
-Bright colors (8–15) are visibly lighter variants of their normal counterparts (1–7), per the recipe. No duplicates.
+Bright colors (8–15) are retuned per variant so every text-bearing slot clears WCAG AA on that variant's background. All 16 dark values are unique; in Light, color7 and color8 intentionally share slate `#5A6F8A`, and bright white `#1E2F45` doubles as the foreground.
 
 | Var | Dark | Light |
 |-----|------|-------|
@@ -391,15 +413,15 @@ Bright colors (8–15) are visibly lighter variants of their normal counterparts
 | color4 | `#4F8FE0` | `#2F5E9E` |
 | color5 | `#B9A8E0` | `#6B5AA8` |
 | color6 | `#7FD7F2` | `#1B6E8A` |
-| color7 | `#D5E5F2` | `#1E2F45` |
-| color8 | `#5F7E9E` | `#5A6F8A` |
-| color9 | `#F0A8A8` | `#D0705F` |
-| color10 | `#A8D4FF` | `#4F8FD4` |
-| color11 | `#EBDFA8` | `#A08428` |
-| color12 | `#7FA9E8` | `#5B7FC4` |
-| color13 | `#CDBEF0` | `#8B7FD4` |
-| color14 | `#A8E8F8` | `#3E9EB8` |
-| color15 | `#FFFFFF` | `#FFFFFF` |
+| color7 | `#D5E5F2` | `#5A6F8A` |
+| color8 | `#6987A5` | `#5A6F8A` |
+| color9 | `#F0A8A8` | `#B54935` |
+| color10 | `#A8D4FF` | `#2C6DB4` |
+| color11 | `#EBDFA8` | `#806920` |
+| color12 | `#7FA9E8` | `#426AB8` |
+| color13 | `#CDBEF0` | `#6B5CC8` |
+| color14 | `#A8E8F8` | `#2E7487` |
+| color15 | `#FFFFFF` | `#1E2F45` |
 
 ## Contributing
 

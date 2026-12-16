@@ -46,6 +46,69 @@ def _ansi256_colors():
 
 _ANSI256 = _ansi256_colors()
 
+def _hex_rgb(h):
+    h = h.lstrip("#")
+    return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+
+
+def _luminance(h):
+    out = []
+    for c in _hex_rgb(h):
+        c = c / 255
+        out.append(c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4)
+    r, g, b = out
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contrast(a, b):
+    l1, l2 = _luminance(a), _luminance(b)
+    if l1 < l2:
+        l1, l2 = l2, l1
+    return (l1 + 0.05) / (l2 + 0.05)
+
+
+_HEX_RE = re.compile(r"^#[0-9A-Fa-f]{6}$")
+
+
+def validate_palettes(palettes):
+    """Fail loud on malformed or unreadable palettes (v1.1.0+ contract).
+
+    Every color must be #RRGGBB; every text-bearing pair must meet WCAG AA
+    (>= 4.5:1 vs the variant background; selection pairs vs their own
+    background). ansi[0] is exempt: it is a background slot, not text.
+    """
+    for vname, v in palettes.items():
+        term, ed, acc, ansi = v["terminal"], v["editor"], v["accents"], v["ansi"]
+        if len(ansi) != 16:
+            raise ValueError(f"{vname}: ansi must have 16 entries, got {len(ansi)}")
+        flat = {**term, **ed, **acc, **{f"ansi[{i}]": c for i, c in enumerate(ansi)}}
+        for key, val in flat.items():
+            if not _HEX_RE.match(str(val)):
+                raise ValueError(f"{vname}.{key}: not #RRGGBB: {val!r}")
+        bg = term["background"]
+        pairs = [(k, flat[k]) for k in
+                 ("foreground", "url_color", "comment", "primary", "secondary",
+                  "yellow", "rose", "cyan", "error")]
+        pairs += [(f"ansi[{i}]", ansi[i]) for i in range(1, 16)]
+        for key, val in pairs:
+            ratio = _contrast(val, bg)
+            if ratio < 4.5:
+                raise ValueError(
+                    f"{vname}.{key} {val} vs background {bg}: {ratio:.2f}:1 < WCAG AA 4.5:1")
+        sel = _contrast(term["selection_foreground"], term["selection_background"])
+        if sel < 4.5:
+            raise ValueError(
+                f"{vname}.selection {term['selection_foreground']} on "
+                f"{term['selection_background']}: {sel:.2f}:1 < WCAG AA 4.5:1")
+        # accent backgrounds carry editor.bg text in several artifacts
+        # (status lines, tab highlights): they must stay readable too.
+        for key in ("primary", "secondary", "yellow", "cyan"):
+            ratio = _contrast(ed["bg"], acc[key])
+            if ratio < 3.0:
+                raise ValueError(
+                    f"{vname}.accents.{key} bg text: {ratio:.2f}:1 < 3:1 minimum")
+
+
 
 def ansi256(h):
     h = h.lstrip("#")
@@ -225,6 +288,9 @@ BUILDS = [
     ("lsd-colors.tmpl", "lsd/bluney-light.colors.yaml", "light"),
     ("exa-colors.tmpl", "exa/bluney-dark.colors", "dark"),
     ("exa-colors.tmpl", "exa/bluney-light.colors", "light"),
+    # v1.2.0 additions: eza — maintained exa successor, identical theme format
+    ("eza-colors.tmpl", "eza/bluney-dark.colors", "dark"),
+    ("eza-colors.tmpl", "eza/bluney-light.colors", "light"),
     ("ripgrep-config.tmpl", "ripgrep/bluney-dark.rc", "dark"),
     ("ripgrep-config.tmpl", "ripgrep/bluney-light.rc", "light"),
     ("less-termcap.tmpl", "less/bluney-dark.termcap", "dark"),
@@ -248,6 +314,11 @@ BUILDS = [
     ("vivid.conf.tmpl", "vivid/bluney-light.yml", "light"),
     ("foot.ini.tmpl", "foot/bluney-dark.ini", "dark"),
     ("foot.ini.tmpl", "foot/bluney-light.ini", "light"),
+    # v1.2.0 additions (all siblings): Xresources + VS Code
+    ("xresources.tmpl", "xresources/bluney-dark", "dark"),
+    ("xresources.tmpl", "xresources/bluney-light", "light"),
+    ("vscode-theme.tmpl", "vscode/bluney-dark-theme.json", "dark"),
+    ("vscode-theme.tmpl", "vscode/bluney-light-theme.json", "light"),
 ]
 
 
@@ -255,7 +326,10 @@ def main(argv=None):
     args = list(sys.argv[1:] if argv is None else argv)
 
     if "--version" in args or "-V" in args:
-        print("gen.py 1.0.0")
+        # The family version lives in palette.json (single source of truth);
+        # a hardcoded string here would drift when the palette version moves.
+        version = json.loads(PALETTE.read_text(encoding="utf-8"))["version"]
+        print(f"gen.py {version}")
         return 0
 
     if "--list" in args:
@@ -263,13 +337,30 @@ def main(argv=None):
             print(output)
         return 0
 
+    if "-h" in args or "--help" in args:
+        print("usage: gen.py [--version|-V] [--list] [--only PATH_SUBSTRING]")
+        print("  --version  print the family version from palette.json")
+        print("  --list     print every generated artifact path")
+        print("  --only     regenerate only artifacts whose path contains PATH_SUBSTRING")
+        return 0
+
+    # Fail loud on unknown options and on --only without a value: silently
+    # rendering everything would defeat the point of the flag.
     only = None
-    if "--only" in args:
-        index = args.index("--only")
-        only = args[index + 1] if index + 1 < len(args) else ""
+    i = 0
+    while i < len(args):
+        arg = args[i]
+        if arg == "--only":
+            if i + 1 >= len(args) or args[i + 1].startswith("-"):
+                raise SystemExit("gen.py: error: --only needs a path substring argument")
+            only = args[i + 1]
+            i += 2
+            continue
+        raise SystemExit(f"gen.py: error: unknown option: {arg} (try --help)")
 
     with open(PALETTE, encoding="utf-8") as fh:
         palettes = json.load(fh)["variants"]
+    validate_palettes(palettes)
 
     rendered = 0
     for template_name, output, variant in BUILDS:

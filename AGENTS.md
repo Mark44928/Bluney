@@ -9,7 +9,7 @@ A **generated theme family**: every color artifact is rendered from a single `pa
 | Path | Role |
 |---|---|
 | `palette.json` | All colors, both variants (also carries `version`) |
-| `gen.py` | Renderer + `BUILDS` list (64 artifacts, 34 templates) |
+| `gen.py` | Renderer + `BUILDS` list (70 artifacts, 37 templates) |
 | `templates/*.tmpl` | One template per app format |
 | `tests/contrast.py` | Regenerates the WCAG table inside `palette.md` |
 | `test-colorscheme.sh` | Vim colorscheme load test |
@@ -19,12 +19,16 @@ A **generated theme family**: every color artifact is rendered from a single `pa
 | `docs/` | Neovim screenshots and the `demo.lua` capture fixture |
 | `README.md`, `palette.md`, `assets/` | Hand-maintained docs (partially generated — see below) |
 
-Everything else — `colors/`, `termux/`, `extras/`, `bat/`, `btop/`, `delta/`, `dircolors/`, `emacs/`, `exa/`, `fastfetch/`, `fish/`, `foot/`, `fzf/`, `git/`, `helix/`, `lazygit/`, `less/`, `lsd/`, `micro/`, `nano/`, `powerlevel10k/`, `ripgrep/`, `starship/`, `tmux/`, `vivid/`, `yazi/`, `zellij/` — is **generated**. Hand-editing is overwritten by `make gen` and breaks the drift gate.
+Everything else — `colors/`, `termux/`, `extras/`, `bat/`, `btop/`, `delta/`, `dircolors/`, `emacs/`, `exa/`, `eza/`, `fastfetch/`, `fish/`, `foot/`, `fzf/`, `git/`, `helix/`, `lazygit/`, `less/`, `lsd/`, `micro/`, `nano/`, `powerlevel10k/`, `ripgrep/`, `starship/`, `tmux/`, `vivid/`, `yazi/`, `zellij/`, `xresources/`, `vscode/` — is **generated**. Hand-editing is overwritten by `make gen` and breaks the drift gate.
+
+## Palette validation (v1.1.0)
+
+`gen.py:validate_palettes` runs on every generation: all colors must be `#RRGGBB`, `ansi` must have 16 entries, and every text-bearing pair (fg, url, comment, accents, ANSI 1-15, selection pair) must meet WCAG AA >= 4.5:1 vs the variant background (ANSI color0 exempt — background slot). Accent-as-background pairs must clear 3:1. A failing palette aborts `make gen` with a named pair/ratio.
 
 ## Commands
 
 ```bash
-make gen        # python3 ./gen.py — render all 64 artifacts
+make gen        # python3 ./gen.py — render all 70 artifacts
 make contrast   # python3 tests/contrast.py — rewrite the WCAG table in palette.md (idempotent)
 make test       # bash ./test-colorscheme.sh — load both colorschemes in Vim (skips if no vim)
 make check      # gen + contrast + git diff --exit-code + test   ← the gate; CI runs exactly these 4 steps
@@ -47,7 +51,7 @@ Invoke scripts through the interpreter or Makefile — `gen.py`, `test-colorsche
 
 **Add an app integration** → write `templates/<app>.tmpl` → add one `BUILDS` row per variant in `gen.py` → `make gen` → add install instructions under README "Quick Install".
 
-## `BUILDS` convention (`gen.py:180`)
+## `BUILDS` convention (see `BUILDS` in `gen.py`)
 
 Rows are `(template, output path, variant | None)`. Use `None` only when one file renders **both** variants (currently just `wezterm.lua`, `bluney.vim`); everything else is one file per variant, `dark` + `light`.
 
@@ -62,16 +66,15 @@ Rows are `(template, output path, variant | None)`. Use `None` only when one fil
 ## Vim colorscheme specifics
 
 - `colors/bluney.vim` holds both variants; `colors/bluney-light.vim` is a 3-line shim (`let g:bluney_light = 1` → `runtime! colors/bluney.vim`). Edit the template, never the outputs.
-- The test asserts `hi Normal` shows `guifg=#C9E4CE guibg=#0C1F17` (dark) / `#24382C` on `#F2F7EF` (light) and that `g:colors_name` is right.
+- The test asserts `hi Normal` shows `guifg=#D5E5F2 guibg=#0E1B2E` (dark) / `#1E2F45` on `#F0F5FB` (light) and that `g:colors_name` is right.
 - It runs Vim headless in ex mode with `:redir` into a mktemp file and asserts on the **captured output, never Vim's exit code** — a colorscheme error makes Vim exit non-zero but that must not trip `set -e`.
 - Without vim installed the test prints "vim not installed — skipping" and exits **0**, so a local green `make test` proves nothing; CI has vim.
 
-## Gotchas / stale docs
+## Gotchas
 
 - Scripts resolve `TMPDIR` themselves (caller → Termux default → `mktemp -d`). Don't hardcode a path; the Termux default doesn't exist on CI runners.
-- `README.md:30` hardcodes the WCAG ratios (dark 12.64:1 / light 11.52:1) — `make contrast` only rewrites the table in `palette.md`, so this line is drift-prone. Verify it by hand after a palette change.
-- `CONTRIBUTING.md` says "regenerate all **64** artifacts"; the Vim commands there are the interactive form, while `test-colorscheme.sh` is the authoritative headless check.
-- README's "ripple rule" still describes manual propagation across `colors/`, `extras/`, `templates/` etc. — `gen.py` does that now; only `palette.json` needs touching.
+- `README.md` hardcodes the WCAG fg/bg ratios (13.43 dark / 12.38 light) — `make contrast` only rewrites the table in `palette.md`, so verify that README line by hand after a palette change.
+- `CONTRIBUTING.md`'s Vim commands are the interactive form; `test-colorscheme.sh` is the authoritative headless check.
 
 ## Conventions
 

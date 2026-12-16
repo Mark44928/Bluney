@@ -68,11 +68,11 @@
 	<key>Ansi 7 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.118</real>
+		<real>0.353</real>
 		<key>Green Component</key>
-		<real>0.184</real>
+		<real>0.435</real>
 		<key>Blue Component</key>
-		<real>0.271</real>
+		<real>0.541</real>
 	</dict>
 	<key>Ansi 8 Color</key>
 	<dict>
@@ -86,65 +86,65 @@
 	<key>Ansi 9 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.816</real>
+		<real>0.710</real>
 		<key>Green Component</key>
-		<real>0.439</real>
+		<real>0.286</real>
 		<key>Blue Component</key>
-		<real>0.373</real>
+		<real>0.208</real>
 	</dict>
 	<key>Ansi 10 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.310</real>
+		<real>0.173</real>
 		<key>Green Component</key>
-		<real>0.561</real>
+		<real>0.427</real>
 		<key>Blue Component</key>
-		<real>0.831</real>
+		<real>0.706</real>
 	</dict>
 	<key>Ansi 11 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.627</real>
+		<real>0.502</real>
 		<key>Green Component</key>
-		<real>0.518</real>
+		<real>0.412</real>
 		<key>Blue Component</key>
-		<real>0.157</real>
+		<real>0.125</real>
 	</dict>
 	<key>Ansi 12 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.357</real>
+		<real>0.259</real>
 		<key>Green Component</key>
-		<real>0.498</real>
+		<real>0.416</real>
 		<key>Blue Component</key>
-		<real>0.769</real>
+		<real>0.722</real>
 	</dict>
 	<key>Ansi 13 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.545</real>
+		<real>0.420</real>
 		<key>Green Component</key>
-		<real>0.498</real>
+		<real>0.361</real>
 		<key>Blue Component</key>
-		<real>0.831</real>
+		<real>0.784</real>
 	</dict>
 	<key>Ansi 14 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.243</real>
+		<real>0.180</real>
 		<key>Green Component</key>
-		<real>0.620</real>
+		<real>0.455</real>
 		<key>Blue Component</key>
-		<real>0.722</real>
+		<real>0.529</real>
 	</dict>
 	<key>Ansi 15 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>1.000</real>
+		<real>0.118</real>
 		<key>Green Component</key>
-		<real>1.000</real>
+		<real>0.184</real>
 		<key>Blue Component</key>
-		<real>1.000</real>
+		<real>0.271</real>
 	</dict>
 	<key>Background Color</key>
 	<dict>
@@ -158,11 +158,11 @@
 	<key>Bold Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>1.000</real>
+		<real>0.118</real>
 		<key>Green Component</key>
-		<real>1.000</real>
+		<real>0.184</real>
 		<key>Blue Component</key>
-		<real>1.000</real>
+		<real>0.271</real>
 	</dict>
 	<key>Cursor Color</key>
 	<dict>

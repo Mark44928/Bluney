@@ -77,11 +77,11 @@
 	<key>Ansi 8 Color</key>
 	<dict>
 		<key>Red Component</key>
-		<real>0.373</real>
+		<real>0.412</real>
 		<key>Green Component</key>
-		<real>0.494</real>
+		<real>0.529</real>
 		<key>Blue Component</key>
-		<real>0.620</real>
+		<real>0.647</real>
 	</dict>
 	<key>Ansi 9 Color</key>
 	<dict>

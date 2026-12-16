@@ -1,5 +1,5 @@
 #!/data/data/com.termux/files/usr/bin/env python3
-"""Greenit palette preview — render the palette as terminal color swatches.
+"""Bluney palette preview — render the palette as terminal color swatches.
 
 Reads palette.json (the single source of truth) and prints the dark and light
 variants as ANSI truecolor blocks. No dependencies.

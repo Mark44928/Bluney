@@ -27,3 +27,6 @@ __pycache__/
 *.log
 .tmp/
 /tmp/
+
+# Local tool caches
+.ruff_cache/

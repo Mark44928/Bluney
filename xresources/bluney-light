@@ -1,0 +1,22 @@
+! Bluney light — Xresources theme (st, xterm, urxvt, ...)
+! Install: cp xresources/bluney-light ~/.Xresources && xrdb ~/.Xresources
+! Or include it from your X resources file.
+*.background: #F0F5FB
+*.foreground: #1E2F45
+*.cursorColor: #1E2F45
+*.color0: #E3EAF6
+*.color1: #AE4A42
+*.color2: #2F6FB8
+*.color3: #7A5F1A
+*.color4: #2F5E9E
+*.color5: #6B5AA8
+*.color6: #1B6E8A
+*.color7: #5A6F8A
+*.color8: #5A6F8A
+*.color9: #B54935
+*.color10: #2C6DB4
+*.color11: #806920
+*.color12: #426AB8
+*.color13: #6B5CC8
+*.color14: #2E7487
+*.color15: #1E2F45
