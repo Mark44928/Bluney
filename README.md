@@ -1,3 +1,5 @@
+> **Discontinued.** This theme family is archived and no longer maintained.
+
 [![CI](https://github.com/Mark44928/Bluney/actions/workflows/ci.yml/badge.svg)](https://github.com/Mark44928/Bluney/actions/workflows/ci.yml)
 [![Pages](https://github.com/Mark44928/Bluney/actions/workflows/pages.yml/badge.svg)](https://github.com/Mark44928/Bluney/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
